@@ -1,0 +1,42 @@
+using System;
+
+namespace DeliveryService
+{
+    public class RefrigeratedTruck : DeliveryTruck
+    {
+        public RefrigeratedTruck(string name, int capacity)
+            : base(name, capacity)
+        {
+        }
+
+        public override void StartEngine()
+        {
+            Console.WriteLine("Refrigerated truck engine started. Cooling system on.");
+        }
+    }
+
+    public class LuxuryCourierVan : DeliveryTruck
+    {
+        private bool hasPremiumInterior = true;
+
+        public LuxuryCourierVan(string name, int capacity)
+            : base(name, capacity)
+        {
+        }
+
+        public void ActivateClimateControl()
+        {
+            if (hasPremiumInterior)
+                Console.WriteLine("Climate control on.");
+            else
+                Console.WriteLine("Standard AC on.");
+        }
+
+        public override void StartEngine()
+        {
+            Console.WriteLine("Luxury van engine started smoothly.");
+        }
+
+        public override bool RequiresSpecialDocking => true;
+    }
+}

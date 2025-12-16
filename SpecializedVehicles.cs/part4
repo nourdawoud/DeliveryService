@@ -1,0 +1,28 @@
+using System;
+
+namespace DeliveryService
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            DeliveryTruck truck1 = new DeliveryTruck("Truck 1", 100);
+            RefrigeratedTruck truck2 = new RefrigeratedTruck("Fridge Truck", 80);
+            LuxuryCourierVan truck3 = new LuxuryCourierVan("Luxury Van", 60);
+
+            truck1.StartEngine();
+            truck2.StartEngine();
+            truck3.StartEngine();
+
+            truck1.LoadCargo(150);
+            truck1.UnloadCargo(50);
+
+            IDeliverable[] myFleet = { truck1, truck2, truck3 };
+            foreach (var vehicle in myFleet)
+            {
+                vehicle.LoadCargo(50);
+                Console.WriteLine($"{vehicle.TruckName} requires special docking? {vehicle.RequiresSpecialDocking}");
+            }
+        }
+    }
+}
